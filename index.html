@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lovazás – Jelen és Jövő</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg,#1e3c72,#2a5298,#00c6ff);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:
+        linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1600&auto=format&fit=crop') center/cover;
+    }
+
+    header h1{
+      font-size:5rem;
+      text-shadow:0 0 20px #000;
+      animation: glow 3s infinite alternate;
+    }
+
+    header p{
+      margin-top:20px;
+      font-size:1.5rem;
+      max-width:800px;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #fff,0 0 20px #00e5ff;
+      }
+      to{
+        text-shadow:0 0 20px #fff,0 0 40px #ffcc00;
+      }
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      background:rgba(0,0,0,0.8);
+      padding:15px;
+      z-index:999;
+      text-align:center;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 20px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#00e5ff;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+      margin-top:40px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:20px;
+      padding:30px;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      background:rgba(255,255,255,0.2);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#ffeb3b;
+    }
+
+    .timeline{
+      margin-top:50px;
+      border-left:4px solid #fff;
+      padding-left:30px;
+    }
+
+    .timeline-item{
+      margin-bottom:40px;
+      position:relative;
+    }
+
+    .timeline-item::before{
+      content:'🐎';
+      position:absolute;
+      left:-45px;
+      top:-5px;
+      font-size:1.5rem;
+    }
+
+    .future{
+      background:
+        linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+    }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      background:black;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:15px 30px;
+      border-radius:50px;
+      background:#ff9800;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#ff5722;
+      transform:scale(1.1);
+    }
+
+    .horse{
+      animation: moveHorse 10s linear infinite;
+      position:absolute;
+      bottom:20px;
+      left:-200px;
+      font-size:5rem;
+    }
+
+    @keyframes moveHorse{
+      0%{
+        left:-200px;
+      }
+      100%{
+        left:110%;
+      }
+    }
+
+    @media(max-width:768px){
+      header h1{
+        font-size:3rem;
+      }
+
+      header p{
+        font-size:1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="horse">🐎</div>
+
+  <header>
+    <h1>Lovazás</h1>
+    <p>
+      A lovaglás múltja, jelene és jövője egy modern, látványos weboldalon.
+    </p>
+    <a href="#jelen" class="btn">Felfedezés</a>
+  </header>
+
+  <nav>
+    <a href="#jelen">Jelen</a>
+    <a href="#mult">Múlt</a>
+    <a href="#jovo">Jövő</a>
+  </nav>
+
+  <section id="jelen">
+    <h2 style="font-size:3rem;">A Lovazás Jelene</h2>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>🏇 Sport</h3>
+        <p>
+          A lovaglás ma világszerte népszerű sport.
+          Díjugratás, díjlovaglás és western stílusok
+          milliókat inspirálnak.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌍 Természet</h3>
+        <p>
+          A lovak segítenek közelebb kerülni a természethez,
+          miközben nyugalmat és szabadságot adnak.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>💖 Kapcsolat</h3>
+        <p>
+          Az ember és a ló közötti kapcsolat bizalomra,
+          tiszteletre és együttműködésre épül.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="mult" style="background:#111;">
+    <h2 style="font-size:3rem;">A Lovaglás Története</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Ősidők</h3>
+        <p>
+          Az emberek több ezer éve használják a lovakat
+          közlekedésre és munkára.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Középkor</h3>
+        <p>
+          A lovagok és harci lovak meghatározták Európa történelmét.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Modern Kor</h3>
+        <p>
+          A lovaglás ma inkább sport, hobbi és életérzés.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="jovo" class="future">
+    <h2 style="font-size:3rem;">A Lovazás Jövője</h2>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>🤖 Technológia</h3>
+        <p>
+          Okos felszerelések és digitális edzőrendszerek
+          segítik majd a lovasokat.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌱 Fenntarthatóság</h3>
+        <p>
+          A jövő lovardái környezetbarát energiát és
+          modern állatvédelmi megoldásokat használnak.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🚀 Virtuális Élmények</h3>
+        <p>
+          VR és AR technológiák új szintre emelik
+          a lovaglás tanulását és élményét.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h2>Köszönjük a látogatást! 🐎</h2>
+    <p>
+      Készítve modern HTML + CSS technológiával.
+    </p>
+  </footer>
+
+</body>
+</html>
